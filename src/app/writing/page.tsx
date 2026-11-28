@@ -75,6 +75,14 @@ export default function WritingPage() {
         showGrid={false}
       />
 
+      <section className="max-w-content mx-auto px-6 pb-12">
+        <a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/trips/december-japan/index.html`} className="block p-8 rounded-2xl border border-border bg-surface hover:border-accent/30 transition-all">
+          <span className="text-overline uppercase text-accent font-medium">Travel · Dec 2026</span>
+          <h2 className="text-heading-lg font-semibold text-text-primary mt-3 mb-3">December Japan</h2>
+          <p className="text-body text-text-tertiary">Two days outside Osaka: countryside drives, historic villages, bookstores and cafés. A bilingual trip itinerary for December 10–11.</p>
+        </a>
+      </section>
+
       {/* Featured */}
       <section className="max-w-content mx-auto px-6 pb-12">
         <div className="grid md:grid-cols-2 gap-6">
