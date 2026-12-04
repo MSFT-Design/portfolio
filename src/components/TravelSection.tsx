@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { withBasePath } from "@/lib/asset";
 
@@ -531,7 +532,7 @@ export function TravelEntryPoint() {
         </motion.div>
 
         {/* Image grid — two contained rounded images */}
-        <a href="/travels" className="group block">
+        <Link href="/travels" className="group block">
           <div className="grid md:grid-cols-2 gap-4 md:gap-6 mb-8">
             {/* Landscape */}
             <motion.div
@@ -590,7 +591,7 @@ export function TravelEntryPoint() {
               View journey →
             </span>
           </motion.div>
-        </a>
+        </Link>
       </div>
     </section>
   );
