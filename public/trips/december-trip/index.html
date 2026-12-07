@@ -120,6 +120,28 @@
     .flight-details dl { margin: 10px 0; }
     .flight-details dt { font-weight: 600; }
     .flight-details dd { margin: 0 0 8px; }
+    .terminal-address {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #53647d;
+      font-size: 14px;
+    }
+    .copy-address {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #405d91;
+      cursor: pointer;
+    }
+    .copy-address:hover { background: #dfe7f4; }
+    .copy-address:focus-visible { outline: 2px solid #405d91; outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -144,10 +166,31 @@
         <p><strong>HK Express UO851</strong> · One-way · Economy</p>
         <dl>
           <dt>Departure</dt>
-          <dd><time datetime="2026-12-16T15:15:00+09:00">15:15</time> · KIX · Osaka Kansai International, Terminal 1</dd>
+          <dd><time datetime="2026-12-16T15:15:00+09:00">15:15</time> · KIX · Osaka Kansai International, Terminal 1
+            <div class="terminal-address">
+              <span id="kix-address">Kansai International Airport Terminal 1, 1 Senshukukokita, Izumisano, Osaka 549-0001, Japan</span>
+              <button type="button" class="copy-address" data-copy-address="kix-address" aria-label="Copy KIX Terminal 1 address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+          </dd>
           <dt>Arrival</dt>
-          <dd><time datetime="2026-12-16T18:55:00+08:00">18:55</time> · HKG · Hong Kong International, Terminal 1</dd>
+          <dd><time datetime="2026-12-16T18:55:00+08:00">18:55</time> · HKG · Hong Kong International, Terminal 1
+            <div class="terminal-address">
+              <span id="hkg-address">Hong Kong International Airport Terminal 1, Cheong Tat Road, Chek Lap Kok, Hong Kong</span>
+              <button type="button" class="copy-address" data-copy-address="hkg-address" aria-label="Copy HKG Terminal 1 address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+          </dd>
         </dl>
+        <div id="address-copy-status" class="notice" role="status"></div>
         <p>4h 40m · Airbus A321neo</p>
         <p class="notice">All times are local. The booking screenshot showed “On schedule.”</p>
       </details>
@@ -388,6 +431,20 @@
   <script>
     const comparison = document.getElementById("airline-comparison");
     document.getElementById("open-comparison").addEventListener("click", () => comparison.showModal());
+
+    const copyStatus = document.getElementById("address-copy-status");
+    for (const button of document.querySelectorAll("[data-copy-address]")) {
+      button.addEventListener("click", async () => {
+        copyStatus.textContent = "";
+        const address = document.getElementById(button.dataset.copyAddress);
+        try {
+          await navigator.clipboard.writeText(address.textContent);
+          copyStatus.textContent = "Address copied.";
+        } catch {
+          copyStatus.textContent = "Copy unavailable. You can select and copy the address.";
+        }
+      });
+    }
   </script>
 </body>
 </html>
