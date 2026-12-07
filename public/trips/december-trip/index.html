@@ -32,12 +32,12 @@
     .city li { padding: 6px 0; }
     .city p { margin: 4px 0 0; }
     .city .pending { margin-top: 12px; }
-    :is(.city, .flight-details)>summary{list-style:none;position:relative;padding-right:24px}
-    :is(.city, .flight-details)>summary::-webkit-details-marker{display:none}
-    :is(.city, .flight-details)>summary::marker{content:""}
-    :is(.city, .flight-details)>summary::after{content:"";position:absolute;right:5px;top:.65em;width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);transform-origin:center;transition:transform .15s ease}
-    :is(.city, .flight-details)[open]>summary::after{transform:rotate(225deg)}
-    @media(prefers-reduced-motion:reduce){:is(.city, .flight-details)>summary::after{transition:none}
+    :is(.city, .flight-details, .bookstore-group)>summary{list-style:none;position:relative;padding-right:24px}
+    :is(.city, .flight-details, .bookstore-group)>summary::-webkit-details-marker{display:none}
+    :is(.city, .flight-details, .bookstore-group)>summary::marker{content:""}
+    :is(.city, .flight-details, .bookstore-group)>summary::after{content:"";position:absolute;right:5px;top:.65em;width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);transform-origin:center;transition:transform .15s ease}
+    :is(.city, .flight-details, .bookstore-group)[open]>summary::after{transform:rotate(225deg)}
+    @media(prefers-reduced-motion:reduce){:is(.city, .flight-details, .bookstore-group)>summary::after{transition:none}
     }
 
     .comparison-button {
@@ -142,6 +142,48 @@
     }
     .copy-address:hover { background: #dfe7f4; }
     .copy-address:focus-visible { outline: 2px solid #405d91; outline-offset: 2px; }
+    .bookstore-group {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid #d7e0ef;
+      border-radius: 10px;
+      background: #f4f7fc;
+    }
+    .bookstore-group > summary {
+      cursor: pointer;
+      color: #405d91;
+      font-size: 14px;
+    }
+    .bookstore-group > summary:focus-visible, .bookstore-scroll:focus-visible {
+      outline: 2px solid #405d91;
+      outline-offset: 3px;
+    }
+    .bookstore-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin-top: 10px;
+      padding: 4px 0 10px;
+    }
+    .bookstore-card {
+      box-sizing: border-box;
+      flex: 0 0 min(240px, 85%);
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid #d7e0ef;
+      border-radius: 10px;
+      background: #fcfdff;
+      scroll-snap-align: start;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .bookstore-card:only-child { flex-basis: 100%; }
+    .bookstore-card h4 { margin: 0; font-size: 1em; }
+    .bookstore-card .terminal-address { font-size: inherit; }
+    .bookstore-card .terminal-address span { min-width: 0; }
+    .bookstore-sources { font-size: 12px; }
   </style>
 </head>
 <body>
@@ -198,39 +240,111 @@
     <details class="city">
       <summary>Hong Kong Day <span class="dates">Eslite → 2IFC → ICC → WestK Art Park</span></summary>
       <p>Old and rare bookstores along the route. Hours and travel times are user-provided and unverified.</p>
-      <h3>First stop — Eslite Causeway Bay</h3>
-      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Eslite+Bookstore+Causeway+Bay+Hong+Kong">Eslite Bookstore (誠品書店 銅鑼灣店)</a> — Hysan Place, floors 8–10, 500 Hennessy Road, Causeway Bay, Hong Kong. Browse art books, illustration, stationery and design goods. Aim to arrive at 10:00 AM; confirm opening hours before visiting. Continue to 2IFC in Central by MTR (approximately 15–20 minutes).</p>
-      <h3>Closest to 2IFC (Central &amp; Sheung Wan)</h3>
-      <ul>
-        <li>
-          <strong><a href="https://www.google.com/search?kgmid=%2Fg%2F11ddwwnbb9">Lok Man Rare Books</a> (Pedder Building, Central).</strong>
-          Located on the 5th floor of the historic Pedder Building (12 Pedder Street), just a 5-minute walk from 2IFC. It specializes in signed editions, antique illustrated books, vintage travel folios, and rare prints in a classic wood-paneled library setting (open 11:00 AM – 7:30 PM).
-          [<a href="https://ilab.org/affiliate/lok-man-rare-books-ltd" aria-label="Lok Man Rare Books source 1">1</a>, <a href="https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWhfd3cwYmt6GAo" aria-label="Lok Man Rare Books source 2">2</a>]
-        </li>
-        <li>
-          <strong><a href="https://www.google.com/search?kgmid=%2Fg%2F11b6xcvyy6">Lily Bookshop</a> (Queen's Road Central, Sheung Wan).</strong>
-          About a 12-to-15-minute walk west of 2IFC at 189 Queen's Road Central. This beloved independent secondhand shop is stacked floor-to-ceiling with out-of-print titles, first editions, art and architecture monographs, and vintage finds (open 12:00 PM – 7:30 PM).
-          [<a href="https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWI2eGN2eXk2GAo" aria-label="Lily Bookshop source 1">1</a>]
-        </li>
-        <li>
-          <strong><a href="https://www.google.com/search?kgmid=%2Fg%2F11btm69mm5">Indosiam Rare Books</a> (Hollywood Road, Central).</strong>
-          Roughly a 15-minute uphill walk from 2IFC at 89 Hollywood Road. It focuses on vintage books, 19th- and early-20th-century prints, and antique postcards covering Asia and Indochina.
-          [<a href="https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWhfd3cwYmt6GAo" aria-label="Indosiam Rare Books source 1">1</a>]
-        </li>
-      </ul>
-      <h3>Closest to ICC &amp; WestK Art Park (Kowloon Side)</h3>
-      <ul>
-        <li>
-          <strong><a href="https://www.google.com/search?kgmid=%2Fg%2F1tff0n2b">Kubrick</a> (Yau Ma Tei, Kowloon).</strong>
-          Located at 3 Public Square Street, about a 10-to-15-minute taxi ride or short MTR hop north of the ICC and Art Park. It pairs a cozy cafe with curated art books, graphic novels, independent zines, and cinema publications.
-          [<a href="https://lansonplace.com/5-speciality-bookstores-in-hong-kong-worth-discovering/" aria-label="Kubrick source 1">1</a>]
-        </li>
-        <li>
-          <strong><a href="https://www.google.com/search?kgmid=%2Fg%2F11c50mksy4">My Bookroom</a> (Prince Edward / Mong Kok, Kowloon).</strong>
-          Situated at 95 Lai Chi Kok Road, roughly 15–20 minutes north of West Kowloon. It is a classic, densely packed secondhand shop filled with vintage Chinese and English books on art, history, philosophy, and cinema (open 1:00 PM – 9:00 PM).
-          [<a href="https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWM1MG1rc3k0GAo" aria-label="My Bookroom source 1">1</a>]
-        </li>
-      </ul>
+      <details class="bookstore-group">
+        <summary id="bookstore-group-1">First stop — Eslite Causeway Bay</summary>
+        <div class="bookstore-scroll" tabindex="0" role="region" aria-labelledby="bookstore-group-1">
+          <article class="bookstore-card">
+            <h4><a href="https://www.google.com/maps/search/?api=1&amp;query=Eslite+Bookstore+Causeway+Bay+Hong+Kong">Eslite Bookstore (誠品書店 銅鑼灣店)</a></h4>
+            <div class="terminal-address">
+              <span id="bookstore-address-1">Hysan Place, floors 8–10, 500 Hennessy Road, Causeway Bay, Hong Kong</span>
+              <button type="button" class="copy-address" data-copy-address="bookstore-address-1" aria-label="Copy Eslite Bookstore (誠品書店 銅鑼灣店) address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+            <div class="notice" role="status"></div>
+            <div class="bookstore-sources"><a href="https://www.leegardens.com.hk/hysanplace/shopping.aspx">Hysan Place directory</a></div>
+            <p>Browse art books, illustration, stationery and design goods. Aim to arrive at 10:00 AM; confirm opening hours before visiting. Continue to 2IFC in Central by MTR (approximately 15–20 minutes).</p>
+          </article>
+        </div>
+      </details>
+      <details class="bookstore-group">
+        <summary id="bookstore-group-2">Closest to 2IFC (Central &amp; Sheung Wan)</summary>
+        <div class="bookstore-scroll" tabindex="0" role="region" aria-labelledby="bookstore-group-2">
+          <article class="bookstore-card">
+            <h4><a href="https://www.google.com/search?kgmid=%2Fg%2F11ddwwnbb9">Lok Man Rare Books</a></h4>
+            <div class="terminal-address">
+              <span id="bookstore-address-2">5/F, Pedder Building, 12 Pedder Street, Central, Hong Kong</span>
+              <button type="button" class="copy-address" data-copy-address="bookstore-address-2" aria-label="Copy Lok Man Rare Books address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+            <div class="notice" role="status"></div>
+            <div class="bookstore-sources">[<a href="https://ilab.org/affiliate/lok-man-rare-books-ltd" aria-label="Lok Man Rare Books source 1">1</a>, <a href="https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWhfd3cwYmt6GAo" aria-label="Lok Man Rare Books source 2">2</a>]</div>
+            <p>Located on the 5th floor of the historic Pedder Building (12 Pedder Street), just a 5-minute walk from 2IFC. It specializes in signed editions, antique illustrated books, vintage travel folios, and rare prints in a classic wood-paneled library setting (open 11:00 AM – 7:30 PM).</p>
+          </article>
+          <article class="bookstore-card">
+            <h4><a href="https://www.google.com/search?kgmid=%2Fg%2F11b6xcvyy6">Lily Bookshop</a></h4>
+            <div class="terminal-address">
+              <span id="bookstore-address-3">189 Queen's Road Central, Sheung Wan, Hong Kong</span>
+              <button type="button" class="copy-address" data-copy-address="bookstore-address-3" aria-label="Copy Lily Bookshop address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+            <div class="notice" role="status"></div>
+            <div class="bookstore-sources">[<a href="https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWI2eGN2eXk2GAo" aria-label="Lily Bookshop source 1">1</a>]</div>
+            <p>About a 12-to-15-minute walk west of 2IFC at 189 Queen's Road Central. This beloved independent secondhand shop is stacked floor-to-ceiling with out-of-print titles, first editions, art and architecture monographs, and vintage finds (open 12:00 PM – 7:30 PM).</p>
+          </article>
+          <article class="bookstore-card">
+            <h4><a href="https://www.google.com/search?kgmid=%2Fg%2F11btm69mm5">Indosiam Rare Books</a></h4>
+            <div class="terminal-address">
+              <span id="bookstore-address-4">89 Hollywood Road, Central, Hong Kong</span>
+              <button type="button" class="copy-address" data-copy-address="bookstore-address-4" aria-label="Copy Indosiam Rare Books address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+            <div class="notice" role="status"></div>
+            <div class="bookstore-sources">[<a href="https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWhfd3cwYmt6GAo" aria-label="Indosiam Rare Books source 1">1</a>]</div>
+            <p>Roughly a 15-minute uphill walk from 2IFC at 89 Hollywood Road. It focuses on vintage books, 19th- and early-20th-century prints, and antique postcards covering Asia and Indochina.</p>
+          </article>
+        </div>
+      </details>
+      <details class="bookstore-group">
+        <summary id="bookstore-group-5">Closest to ICC &amp; WestK Art Park (Kowloon Side)</summary>
+        <div class="bookstore-scroll" tabindex="0" role="region" aria-labelledby="bookstore-group-5">
+          <article class="bookstore-card">
+            <h4><a href="https://www.google.com/search?kgmid=%2Fg%2F1tff0n2b">Kubrick</a></h4>
+            <div class="terminal-address">
+              <span id="bookstore-address-5">3 Public Square Street, Yau Ma Tei, Kowloon, Hong Kong</span>
+              <button type="button" class="copy-address" data-copy-address="bookstore-address-5" aria-label="Copy Kubrick address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+            <div class="notice" role="status"></div>
+            <div class="bookstore-sources">[<a href="https://lansonplace.com/5-speciality-bookstores-in-hong-kong-worth-discovering/" aria-label="Kubrick source 1">1</a>]</div>
+            <p>Located at 3 Public Square Street, about a 10-to-15-minute taxi ride or short MTR hop north of the ICC and Art Park. It pairs a cozy cafe with curated art books, graphic novels, independent zines, and cinema publications.</p>
+          </article>
+          <article class="bookstore-card">
+            <h4><a href="https://www.google.com/search?kgmid=%2Fg%2F11c50mksy4">My Bookroom</a></h4>
+            <div class="terminal-address">
+              <span id="bookstore-address-6">95 Lai Chi Kok Road, Prince Edward, Kowloon, Hong Kong</span>
+              <button type="button" class="copy-address" data-copy-address="bookstore-address-6" aria-label="Copy My Bookroom address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+            <div class="notice" role="status"></div>
+            <div class="bookstore-sources">[<a href="https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWM1MG1rc3k0GAo" aria-label="My Bookroom source 1">1</a>]</div>
+            <p>Situated at 95 Lai Chi Kok Road, roughly 15–20 minutes north of West Kowloon. It is a classic, densely packed secondhand shop filled with vintage Chinese and English books on art, history, philosophy, and cinema (open 1:00 PM – 9:00 PM).</p>
+          </article>
+        </div>
+      </details>
     </details>
     <details class="city">
       <summary>Chengdu <span class="dates">Dec 14–20</span></summary>
@@ -434,9 +548,9 @@
     const comparison = document.getElementById("airline-comparison");
     document.getElementById("open-comparison").addEventListener("click", () => comparison.showModal());
 
-    const copyStatus = document.getElementById("address-copy-status");
     for (const button of document.querySelectorAll("[data-copy-address]")) {
       button.addEventListener("click", async () => {
+        const copyStatus = button.closest(".bookstore-card, .flight-details").querySelector('[role="status"]');
         copyStatus.textContent = "";
         const address = document.getElementById(button.dataset.copyAddress);
         try {
