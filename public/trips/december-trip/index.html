@@ -39,6 +39,73 @@
     .city[open]>summary::after{transform:rotate(225deg)}
     @media(prefers-reduced-motion:reduce){.city>summary::after{transition:none}
     }
+
+    .comparison-button {
+      padding: 10px 14px;
+      border: 1px solid #c1cce0;
+      border-radius: 10px;
+      background: #dfe7f4;
+      color: #29364b;
+      font: 600 15px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .comparison-button:focus-visible, .comparison-table:focus-visible {
+      outline: 2px solid #405d91;
+      outline-offset: 3px;
+    }
+    .comparison-dialog {
+      box-sizing: border-box;
+      width: min(1160px, calc(100% - 24px));
+      max-width: none;
+      max-height: calc(100% - 24px);
+      max-height: calc(100dvh - 24px);
+      padding: 16px;
+      border: 1px solid #c1cce0;
+      border-radius: 16px;
+      background: #fcfdff;
+      color: #29364b;
+    }
+    .comparison-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    .comparison-dialog::backdrop { background: #29364b99; }
+    .comparison-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .comparison-dialog .notice { margin: 8px 0 12px; font-size: 14px; }
+    .comparison-table {
+      min-height: 0;
+      overflow: auto;
+      border: 1px solid #c1cce0;
+      border-radius: 10px;
+    }
+    .comparison-table table {
+      width: 100%;
+      min-width: 1000px;
+      border-spacing: 0;
+      font-size: 14px;
+    }
+    .comparison-table th, .comparison-table td {
+      padding: 10px;
+      border-bottom: 1px solid #dfe7f4;
+      text-align: left;
+      vertical-align: top;
+    }
+    .comparison-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #dfe7f4;
+    }
+    .comparison-table tbody th { min-width: 110px; }
+    .comparison-table tbody tr:nth-child(even) { background: #f4f7fc; }
+    .comparison-table tbody td:nth-child(6) { background: #f4edf9; }
+    .comparison-table tbody tr:last-child > * { border-bottom: 0; }
   </style>
 </head>
 <body>
@@ -47,6 +114,7 @@
     <h1>December Trip</h1>
     <h2>Full Multi-City Art Route (Dec 11 – Dec 31, 2026)</h2>
     <p class="notice">Event and transit details are user-provided and unverified.</p>
+    <button class="comparison-button" id="open-comparison" type="button" aria-haspopup="dialog" aria-controls="airline-comparison">Compare airline seats</button>
     <details class="city">
       <summary>Osaka <span class="dates">Dec 11–13</span></summary>
       <h3>Core Art &amp; Fair Highlights</h3>
@@ -84,5 +152,156 @@
       <p class="pending">Tokyo event and transit details are pending.</p>
     </details>
   </main>
+  <dialog class="comparison-dialog" id="airline-comparison" aria-labelledby="comparison-title">
+    <header class="comparison-header">
+      <h2 id="comparison-title">Airline seat comparison</h2>
+      <form method="dialog">
+        <button class="comparison-button" autofocus>Close</button>
+      </form>
+    </header>
+    <p class="notice">Sorted by highest listed seat pitch, then by the lower end of the range. User-provided details are unverified and may vary by aircraft.</p>
+    <div class="comparison-table" role="region" aria-label="Airline comparison table" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Airline</th>
+            <th scope="col">Seatback Screens</th>
+            <th scope="col">Content Library</th>
+            <th scope="col">In-Flight Wi-Fi</th>
+            <th scope="col">In-Seat Power</th>
+            <th scope="col" aria-sort="descending">Legroom (Pitch)</th>
+            <th scope="col">Seat Width</th>
+            <th scope="col">Seats Per Row</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><strong>ANA (All Nippon Airways)</strong></th>
+            <td>Yes (11.6"–13.3")</td>
+            <td>Extensive Hollywood &amp; Japanese catalog</td>
+            <td>Yes (Free texting; paid browsing)</td>
+            <td>AC &amp; USB at all seats</td>
+            <td><strong>34"</strong> (Long-haul)</td>
+            <td><strong>17.3–18.3"</strong></td>
+            <td>3-3-3 (787/777)<br>3-4-3 (A380/777)</td>
+          </tr>
+          <tr>
+            <th scope="row"><strong><a href="https://www.jal.co.jp/jp/en/inter/service/economy/seat/skywider.html">Japan Airlines (JAL)</a></strong></th>
+            <td>Yes (10.6"–13.3")</td>
+            <td>Hollywood, Japanese, Disney+, Hulu</td>
+            <td>Yes (1 hr free; paid full flight)</td>
+            <td>AC &amp; USB at all seats</td>
+            <td><strong>33–34"</strong></td>
+            <td><strong>18–18.9"</strong></td>
+            <td>2-4-2 (787)<br>3-3-3 (A350/777)</td>
+          </tr>
+          <tr>
+            <th scope="row"><strong>Korean Air</strong></th>
+            <td>Yes (10.6"–13.3")</td>
+            <td>Extensive Hollywood &amp; Korean catalog</td>
+            <td>Yes (Free Starlink rolling out; paid Viasat)</td>
+            <td>AC &amp; USB at all seats</td>
+            <td><strong>32–34"</strong></td>
+            <td><strong>17.2–18"</strong></td>
+            <td>3-3-3 (787/777)<br>3-4-3 (777/A380)</td>
+          </tr>
+          <tr>
+            <th scope="row"><strong>STARLUX Airlines</strong></th>
+            <td>Yes (13" 4K)</td>
+            <td>Hollywood, Asian &amp; European movies/TV</td>
+            <td>Yes (Free texting for all economy)</td>
+            <td>AC &amp; USB (2 plugs per 3 seats)</td>
+            <td><strong>31–34"</strong></td>
+            <td><strong>17.5–18"</strong></td>
+            <td>3-3-3 (A350)<br>2-4-2 (A330neo)</td>
+          </tr>
+          <tr>
+            <th scope="row"><strong><a href="https://flights.cathaypacific.com/en_CA/flying-with-us/cabin-classes/economy-class.html">Cathay Pacific</a></strong></th>
+            <td>Yes (11.6"–13.3" 4K)</td>
+            <td>Award-winning Hollywood, Asian &amp; HBO/Disney+</td>
+            <td>Yes (Paid across fleet; free on select tiers)</td>
+            <td>AC &amp; USB at all seats</td>
+            <td><strong>32"</strong></td>
+            <td><strong>17.2–18"</strong></td>
+            <td>3-3-3 (A350)<br>3-4-3 (777)</td>
+          </tr>
+          <tr>
+            <th scope="row"><strong>Singapore Airlines</strong></th>
+            <td>Yes (11.1"–13.3")</td>
+            <td>KrisWorld (1,800+ movies, TV, music, games)</td>
+            <td>Yes (Free unlimited for KrisFlyer members)</td>
+            <td>AC &amp; USB at all seats</td>
+            <td><strong>32"</strong></td>
+            <td><strong>18–19"</strong></td>
+            <td>3-3-3 (787/A350)<br>3-4-3 (777/A380)</td>
+          </tr>
+          <tr>
+            <th scope="row"><strong>Trinity Airways</strong> (Long-haul LCC)</th>
+            <td><strong>None</strong></td>
+            <td>None (Bring your own downloaded content)</td>
+            <td>Not on current A330-300 (Coming on A330neo)</td>
+            <td>Limited / aircraft-dependent</td>
+            <td><strong>32"</strong></td>
+            <td><strong>18"</strong></td>
+            <td>2-4-2 (A330-300)</td>
+          </tr>
+          <tr>
+            <th scope="row"><strong>EVA Air</strong></th>
+            <td>Yes (11.6"–12")</td>
+            <td>Extensive Hollywood &amp; Asian catalog</td>
+            <td>Yes (Free messaging/browsing for members)</td>
+            <td>AC &amp; USB at all seats</td>
+            <td><strong>31–32"</strong></td>
+            <td><strong>17–18.3"</strong></td>
+            <td>3-3-3 (787)<br>3-4-3 (777)</td>
+          </tr>
+          <tr>
+            <th scope="row"><strong><a href="https://www.hongkongairlines.com/en_HK/footer/about-hk-airlines/ourfleet">Hong Kong Airlines</a></strong> (Hybrid)</th>
+            <td>Yes on A330<br><strong>None</strong> on A320/A321</td>
+            <td>Cantonese, regional &amp; Hollywood movies (seatback on A330; wireless streaming on select A320/A330)</td>
+            <td><strong>None</strong> (Local wireless intranet only; no internet)</td>
+            <td>Yes on A330<br><strong>None</strong> on A320/A321</td>
+            <td><strong>31–32"</strong> (A330)<br><strong>28–31"</strong> (A320/A321)</td>
+            <td><strong>17.1–18"</strong></td>
+            <td>2-4-2 (A330)<br>3-3 (A320/A321)</td>
+          </tr>
+          <tr>
+            <th scope="row"><strong>ZIPAIR</strong> (Long-haul LCC)</th>
+            <td><strong>None</strong></td>
+            <td>Free streaming portal via personal device</td>
+            <td>Yes (Free basic browsing &amp; ordering)</td>
+            <td>AC &amp; USB at all seats</td>
+            <td><strong>31"</strong></td>
+            <td><strong>17"</strong></td>
+            <td>3-3-3 (787-8)</td>
+          </tr>
+          <tr>
+            <th scope="row"><strong>Peach Aviation</strong> (Short-haul LCC)</th>
+            <td><strong>None</strong></td>
+            <td>Limited digital portal on select jets</td>
+            <td>Limited / aircraft-dependent</td>
+            <td><strong>None</strong></td>
+            <td><strong>28–30"</strong></td>
+            <td><strong>17–18"</strong></td>
+            <td>3-3 (A320/A321LR)</td>
+          </tr>
+          <tr>
+            <th scope="row"><strong>HK Express</strong> (Short-haul LCC)</th>
+            <td><strong>None</strong></td>
+            <td>None (Bring your own downloaded content)</td>
+            <td><strong>None</strong></td>
+            <td><strong>None</strong></td>
+            <td><strong>28–29"</strong></td>
+            <td><strong>18"</strong></td>
+            <td>3-3 (A320/A321)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </dialog>
+  <script>
+    const comparison = document.getElementById("airline-comparison");
+    document.getElementById("open-comparison").addEventListener("click", () => comparison.showModal());
+  </script>
 </body>
 </html>
