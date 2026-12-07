@@ -11,7 +11,9 @@
 #osaka-terrain{height:clamp(340px,67vw,520px);overflow:hidden;border-radius:12px;background:#173c45}
 #osaka-terrain[hidden]{display:none}
 .terrain-stops{overflow-x:auto;padding:10px 3px}
-.terrain-stops button{white-space:nowrap}
+.terrain-stops button{display:inline-flex;align-items:center;gap:6px;line-height:18px;white-space:nowrap}
+.terrain-attraction-count{display:inline-flex;align-items:center;gap:3px;height:18px;padding-inline:5px;border-radius:9px;background:#dfe7f4;color:#405d91;font-size:11px;line-height:1}
+.terrain-stops button[aria-pressed=true] .terrain-attraction-count{background:#edf1f8}
 .terrain-info{padding:10px 12px;border-radius:10px;background:#edf1f8;font-size:14px}
 .terrain-info h3{font-size:14px;margin:12px 0 0}
 .terrain-info .stop-carousel{margin-top:6px}
@@ -97,6 +99,17 @@ body{font:17px system-ui;max-width:760px;margin:auto;padding:28px;background:#ed
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = (i + 1) + " · " + label(id);
+      const row = document.querySelector('[data-i="' + id + '"]').closest("li");
+      const count = row.querySelectorAll(".stop-attractions .stop-carousel figure").length;
+      if (count > 0) {
+        const badge = document.createElement("span");
+        badge.className = "terrain-attraction-count";
+        badge.setAttribute("aria-hidden", "true");
+        badge.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>';
+        badge.append(document.createTextNode(String(count)));
+        button.setAttribute("aria-label", button.textContent + (japanese() ? "、周辺の見どころ " + count + "件" : ", " + count + (count === 1 ? " nearby attraction" : " nearby attractions")));
+        button.append(badge);
+      }
       button.addEventListener("click", () => {
         showStop(i);
         if (ready) map.easeTo({center:routes[day][i].slice(1),duration:reducedMotion.matches ? 0 : 500});
