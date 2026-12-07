@@ -184,6 +184,15 @@
     .bookstore-card .terminal-address { font-size: inherit; }
     .bookstore-card .terminal-address span { min-width: 0; }
     .bookstore-sources { font-size: 12px; }
+    .tokyo-event-group, .tokyo-event-group .bookstore-card {
+      border: 0;
+      padding: 0;
+      background: transparent;
+    }
+    .tokyo-event-group .bookstore-card { flex-basis: min(220px, 78%); }
+    .tokyo-event-group .bookstore-card:only-child { flex-basis: 100%; }
+    .tokyo-event-group .bookstore-card h4 { font-weight: 500; }
+    .tokyo-event-intro { margin-top: 8px; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -369,31 +378,146 @@
     </details>
     <details class="city">
       <summary>Tokyo <span class="dates">Dec 27–31</span></summary>
-      <h3>The Main Convention (December 29–31)</h3>
-      <ul>
-        <li>
-          <strong><a href="https://www.google.com/search?q=Winter+Comiket+%2F+Comic+Market+109+%28Tokyo+Big+Sight%29">Winter Comiket / Comic Market 109 (Tokyo Big Sight)</a>.</strong>
-          Runs <strong>December 29–31, 2026</strong> (10:30 AM – 4:00 PM) in Ariake. This three-day run is the world's largest fair for self-published art books, original illustrations, dōjinshi, and creator goods.
+      <details class="bookstore-group tokyo-event-group">
+        <summary id="tokyo-events-1">The Main Convention (December 29–31)</summary>
+        <div class="bookstore-scroll" role="region" tabindex="0" aria-labelledby="tokyo-events-1">
+          <article class="bookstore-card">
+            <h4><a href="https://www.google.com/search?q=Winter+Comiket+%2F+Comic+Market+109+%28Tokyo+Big+Sight%29">Winter Comiket / Comic Market 109 (Tokyo Big Sight)</a>.</h4>
+            <div class="terminal-address">
+              <span id="tokyo-event-address-1">Tokyo Big Sight, 3-11-1 Ariake, Koto-ku, Tokyo 135-0063</span>
+              <button type="button" class="copy-address" data-copy-address="tokyo-event-address-1" aria-label="Copy Winter Comiket / Comic Market 109 (Tokyo Big Sight) address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+            <div class="notice" role="status"></div>
+            <div class="bookstore-sources"><a href="https://www.bigsight.jp/english/">Venue information</a> [<a href="https://www.comiket.co.jp/info-a/TAFO/" aria-label="Winter Comiket source 1">1</a>, <a href="https://tokyocheapo.com/events/winter-comiket/" aria-label="Winter Comiket source 2">2</a>, <a href="https://radicalstorage.com/travel/comiket/" aria-label="Winter Comiket source 3">3</a>, <a href="https://www.facebook.com/photo.php?fbid=1180157968347503&amp;set=a.144165471946763&amp;type=3" aria-label="Winter Comiket source 4">4</a>]</div>
+            <p>Runs <strong>December 29–31, 2026</strong> (10:30 AM – 4:00 PM) in Ariake. This three-day run is the world's largest fair for self-published art books, original illustrations, dōjinshi, and creator goods.</p>
           <ul>
             <li><strong>Best Day for Original Illustration:</strong> <strong>Day 3 (December 31)</strong> dedicates East Halls 1, 2, and 7 plus West Hall 1 specifically to original works.</li>
-            <li><strong>Entry Note:</strong> Paid wristbands or tickets are required and are available via eplus or Japanese anime shops like Animate. [<a href="https://www.comiket.co.jp/info-a/TAFO/" aria-label="Winter Comiket source 1">1</a>, <a href="https://tokyocheapo.com/events/winter-comiket/" aria-label="Winter Comiket source 2">2</a>, <a href="https://radicalstorage.com/travel/comiket/" aria-label="Winter Comiket source 3">3</a>, <a href="https://www.facebook.com/photo.php?fbid=1180157968347503&amp;set=a.144165471946763&amp;type=3" aria-label="Winter Comiket source 4">4</a>]</li>
+            <li><strong>Entry Note:</strong> Paid wristbands or tickets are required and are available via eplus or Japanese anime shops like Animate.</li>
           </ul>
-        </li>
-      </ul>
-      <h3>Art Galleries &amp; Museums (December 27–28)</h3>
-      <p>Many smaller commercial galleries in Tokyo begin closing for the New Year holiday around December 28 or 29, making <strong>December 27 and 28</strong> your key window for gallery and museum visits:</p>
-      <ul>
-        <li><strong><a href="https://www.google.com/search?kgmid=%2Fg%2F1tg86n5h">Design Festa Gallery</a> (Harajuku).</strong> Open daily with rotating mini-exhibitions and affordable prints from independent Japanese illustrators.</li>
-        <li><strong><a href="https://www.google.com/search?q=Tim+Burton%27s+Labyrinth">Tim Burton's Labyrinth</a> (Toyosu).</strong> Running through February 2027, this immersive exhibition showcases hundreds of Tim Burton's original sketches, illustrations, and sculptures. [<a href="https://tokyocheapo.com/events/december/" aria-label="Tim Burton's Labyrinth source 1">1</a>]</li>
-        <li><strong><a href="https://www.google.com/search?q=Mariko+Mori+Exhibition">Mariko Mori Exhibition</a> (Mori Art Museum, Roppongi).</strong> Open through March 2027, featuring large-scale contemporary visual and multimedia installations. [<a href="https://ca.trip.com/events/8932520-2026-tokyo-collection/" aria-label="Mariko Mori Exhibition source 1">1</a>]</li>
-        <li><strong><a href="https://www.google.com/search?q=Learning+from+%22H%C5%8Dj%C5%8Dki%22">Learning from "Hōjōki"</a> (21_21 DESIGN SIGHT, Roppongi).</strong> A major architectural and visual design exhibition open through January 11. [<a href="https://www.gotokyo.org/en/see-and-do/arts-and-design/art-and-exhibitions/index.html" aria-label="Learning from &quot;Hōjōki&quot; source 1">1</a>]</li>
-        <li><strong><a href="https://www.google.com/search?kgmid=%2Fg%2F11k3qq2mhv&amp;q=MOMAT+Collection+at+National+Museum+of+Modern+Art%2C+Takebashi%2C+Tokyo">MOMAT Collection</a> (National Museum of Modern Art, Takebashi).</strong> Over 200 modern Japanese artworks on view through January 11. [<a href="https://www.tokyoweekender.com/art_and_culture/best-art-exhibitions-in-tokyo-december-2026/" aria-label="MOMAT Collection source 1">1</a>]</li>
-        <li><strong><a href="https://www.google.com/search?q=Yuasa+Ebosi%3A+Fables+of+Metamorphosis">Yuasa Ebosi: Fables of Metamorphosis</a> (Nerima Art Museum).</strong> Catch the final day on <strong>December 27</strong> before it closes. [<a href="https://www.tokyoartbeat.com/en/events/top" aria-label="Yuasa Ebosi: Fables of Metamorphosis source 1">1</a>]</li>
-      </ul>
-      <h3>Evening Light Displays (December 27)</h3>
-      <ul>
-        <li><strong><a href="https://www.google.com/search?q=Shibuya+Blue+Cave+%2F+Ao+no+Dokutsu">Shibuya Blue Cave / Ao no Dokutsu</a> (Shibuya to Yoyogi Park).</strong> <strong>December 27</strong> is the final night of this iconic tunnel of 600,000 blue LED lights, complete with music and food stalls. [<a href="https://www.japan-experience.com/all-about-japan/events-festivals/event-calendar-december-january-2026-2027" aria-label="Shibuya Blue Cave source 1">1</a>]</li>
-      </ul>
+          </article>
+        </div>
+      </details>
+      <details class="bookstore-group tokyo-event-group">
+        <summary id="tokyo-events-2">Art Galleries &amp; Museums (December 27–28)</summary>
+        <div class="tokyo-event-intro"><p>Many smaller commercial galleries in Tokyo begin closing for the New Year holiday around December 28 or 29, making <strong>December 27 and 28</strong> your key window for gallery and museum visits:</p></div>
+        <div class="bookstore-scroll" role="region" tabindex="0" aria-labelledby="tokyo-events-2">
+          <article class="bookstore-card">
+            <h4><a href="https://www.google.com/search?kgmid=%2Fg%2F1tg86n5h">Design Festa Gallery</a> (Harajuku).</h4>
+            <div class="terminal-address">
+              <span id="tokyo-event-address-2">Design Festa Gallery, 3-20-18 Jingumae, Shibuya-ku, Tokyo 150-0001</span>
+              <button type="button" class="copy-address" data-copy-address="tokyo-event-address-2" aria-label="Copy Design Festa Gallery address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+            <div class="notice" role="status"></div>
+            <div class="bookstore-sources"><a href="https://designfestagallery.com/about/">Venue information</a></div>
+            <p>Open daily with rotating mini-exhibitions and affordable prints from independent Japanese illustrators.</p>
+          </article>
+          <article class="bookstore-card">
+            <h4><a href="https://www.google.com/search?q=Tim+Burton%27s+Labyrinth">Tim Burton's Labyrinth</a> (Toyosu).</h4>
+            <div class="terminal-address">
+              <span id="tokyo-event-address-3">CREVIA BASE Tokyo, 6-4-25 Toyosu, Koto-ku, Tokyo</span>
+              <button type="button" class="copy-address" data-copy-address="tokyo-event-address-3" aria-label="Copy Tim Burton's Labyrinth address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+            <div class="notice" role="status"></div>
+            <div class="bookstore-sources"><a href="https://tokyo.timburtonexhibition.com/en/">Venue information</a> [<a href="https://tokyocheapo.com/events/december/" aria-label="Tim Burton's Labyrinth source 1">1</a>]</div>
+            <p>Running through February 2027, this immersive exhibition showcases hundreds of Tim Burton's original sketches, illustrations, and sculptures.</p>
+          </article>
+          <article class="bookstore-card">
+            <h4><a href="https://www.google.com/search?q=Mariko+Mori+Exhibition">Mariko Mori Exhibition</a> (Mori Art Museum, Roppongi).</h4>
+            <div class="terminal-address">
+              <span id="tokyo-event-address-4">Mori Art Museum, 53F Roppongi Hills Mori Tower, 6-10-1 Roppongi, Minato-ku, Tokyo</span>
+              <button type="button" class="copy-address" data-copy-address="tokyo-event-address-4" aria-label="Copy Mariko Mori Exhibition address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+            <div class="notice" role="status"></div>
+            <div class="bookstore-sources"><a href="https://www.mori.art.museum/english/contents/foster_partners/access/index.html">Venue information</a> [<a href="https://ca.trip.com/events/8932520-2026-tokyo-collection/" aria-label="Mariko Mori Exhibition source 1">1</a>]</div>
+            <p>Open through March 2027, featuring large-scale contemporary visual and multimedia installations.</p>
+          </article>
+          <article class="bookstore-card">
+            <h4><a href="https://www.google.com/search?q=Learning+from+%22H%C5%8Dj%C5%8Dki%22">Learning from "Hōjōki"</a> (21_21 DESIGN SIGHT, Roppongi).</h4>
+            <div class="terminal-address">
+              <span id="tokyo-event-address-5">21_21 DESIGN SIGHT, 9-7-6 Akasaka, Minato-ku, Tokyo</span>
+              <button type="button" class="copy-address" data-copy-address="tokyo-event-address-5" aria-label="Copy Learning from &quot;Hōjōki&quot; address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+            <div class="notice" role="status"></div>
+            <div class="bookstore-sources"><a href="https://www.2121designsight.jp/en/">Venue information</a> [<a href="https://www.gotokyo.org/en/see-and-do/arts-and-design/art-and-exhibitions/index.html" aria-label="Learning from &quot;Hōjōki&quot; source 1">1</a>]</div>
+            <p>A major architectural and visual design exhibition open through January 11.</p>
+          </article>
+          <article class="bookstore-card">
+            <h4><a href="https://www.google.com/search?kgmid=%2Fg%2F11k3qq2mhv&amp;q=MOMAT+Collection+at+National+Museum+of+Modern+Art%2C+Takebashi%2C+Tokyo">MOMAT Collection</a> (National Museum of Modern Art, Takebashi).</h4>
+            <div class="terminal-address">
+              <span id="tokyo-event-address-6">The National Museum of Modern Art, Tokyo, 3-1 Kitanomarukoen, Chiyoda-ku, Tokyo 102-8322</span>
+              <button type="button" class="copy-address" data-copy-address="tokyo-event-address-6" aria-label="Copy MOMAT Collection address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+            <div class="notice" role="status"></div>
+            <div class="bookstore-sources"><a href="https://www.momat.go.jp/wp-content/themes/momat/pdf/MAPGUIDE_EN_2026.pdf#page=5">Venue information</a> [<a href="https://www.tokyoweekender.com/art_and_culture/best-art-exhibitions-in-tokyo-december-2026/" aria-label="MOMAT Collection source 1">1</a>]</div>
+            <p>Over 200 modern Japanese artworks on view through January 11.</p>
+          </article>
+          <article class="bookstore-card">
+            <h4><a href="https://www.google.com/search?q=Yuasa+Ebosi%3A+Fables+of+Metamorphosis">Yuasa Ebosi: Fables of Metamorphosis</a> (Nerima Art Museum).</h4>
+            <div class="terminal-address">
+              <span id="tokyo-event-address-7">Nerima Art Museum, 1-36-16 Nukui, Nerima-ku, Tokyo 176-0021</span>
+              <button type="button" class="copy-address" data-copy-address="tokyo-event-address-7" aria-label="Copy Yuasa Ebosi: Fables of Metamorphosis address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+            <div class="notice" role="status"></div>
+            <div class="bookstore-sources"><a href="https://www.neribun.or.jp/eng/museum.html">Venue information</a> [<a href="https://www.tokyoartbeat.com/en/events/top" aria-label="Yuasa Ebosi: Fables of Metamorphosis source 1">1</a>]</div>
+            <p>Catch the final day on <strong>December 27</strong> before it closes.</p>
+          </article>
+        </div>
+      </details>
+      <details class="bookstore-group tokyo-event-group">
+        <summary id="tokyo-events-3">Evening Light Displays (December 27)</summary>
+        <div class="bookstore-scroll" role="region" tabindex="0" aria-labelledby="tokyo-events-3">
+          <article class="bookstore-card">
+            <h4><a href="https://www.google.com/search?q=Shibuya+Blue+Cave+%2F+Ao+no+Dokutsu">Shibuya Blue Cave / Ao no Dokutsu</a> (Shibuya to Yoyogi Park).</h4>
+            <div class="terminal-address">
+              <span id="tokyo-event-address-8">Yoyogi Park Keyaki Namiki, Jinnan, Shibuya-ku, Tokyo</span>
+              <button type="button" class="copy-address" data-copy-address="tokyo-event-address-8" aria-label="Copy Shibuya Blue Cave / Ao no Dokutsu address" title="Copy address">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+            </div>
+            <div class="notice" role="status"></div>
+            <div class="bookstore-sources"><a href="https://shibuya-aonodokutsu.jp/">Venue information</a> [<a href="https://www.japan-experience.com/all-about-japan/events-festivals/event-calendar-december-january-2026-2027" aria-label="Shibuya Blue Cave source 1">1</a>]</div>
+            <p><strong>December 27</strong> is the final night of this iconic tunnel of 600,000 blue LED lights, complete with music and food stalls.</p>
+          </article>
+        </div>
+      </details>
       <p class="pending">Tokyo transit details are pending.</p>
     </details>
   </main>
