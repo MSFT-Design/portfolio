@@ -13,6 +13,10 @@
 .terrain-stops{overflow-x:auto;padding:10px 3px}
 .terrain-stops button{white-space:nowrap}
 .terrain-info{padding:10px 12px;border-radius:10px;background:#edf1f8;font-size:14px}
+.terrain-info h3{font-size:14px;margin:12px 0 0}
+.terrain-info .stop-carousel{margin-top:6px}
+.terrain-info .stop-carousel figcaption{font-size:13px;line-height:1.45}
+.terrain-info .stop-carousel:focus-visible{outline:2px solid #405d91;outline-offset:2px}
 .terrain-info p{margin:4px 0}
 .terrain-note,#terrain-status{font-size:12px;color:#53647d;margin:8px 0 0}
 .terrain-pin{display:grid;place-items:center;width:30px;height:30px;padding:0;border:2px solid white;border-radius:50%;box-shadow:0 1px 6px #102329;color:white;background:#ad2d45;font:700 13px system-ui;cursor:pointer}
@@ -74,6 +78,17 @@ body{font:17px system-ui;max-width:760px;margin:auto;padding:28px;background:#ed
     directions.target = "_blank";
     directions.rel = "noopener";
     info.replaceChildren(title, detail, directions);
+    const attractions = row.querySelector(".stop-attractions");
+    const gallery = attractions?.querySelector(".stop-carousel");
+    if (gallery?.querySelector("figure")) {
+      const heading = document.createElement("h3");
+      heading.id = "terrain-attractions-title";
+      heading.textContent = attractions.querySelector("summary " + (japanese() ? ".ja-only" : ".en-only")).textContent;
+      const cards = gallery.cloneNode(true);
+      cards.setAttribute("role", "region");
+      cards.setAttribute("aria-labelledby", heading.id);
+      info.append(heading, cards);
+    }
     [...stopList.children].forEach((button,i) => button.setAttribute("aria-pressed", String(i === index)));
     markers.forEach((marker,i) => marker.getElement().setAttribute("aria-pressed", String(i === index)));
   }
