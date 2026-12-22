@@ -28,13 +28,6 @@ export function Footer() {
         <MotionSection className="mb-24 md:mb-32">
           <div className="max-w-3xl">
             <span className="timecode block mb-6">Next Scene</span>
-            <h2 className="text-display-xl md:text-display-hero font-extrabold tracking-tighter mb-8">
-              Let&apos;s build
-              <br />
-              <span className="gradient-text animate-gradient">
-                something real.
-              </span>
-            </h2>
             <p className="text-body-lg text-text-tertiary max-w-lg mb-10">
               I help teams design scalable platforms, build design systems, and
               ship products that grow with their users.
