@@ -24,7 +24,7 @@ const projects = [
     featured: true,
   },
   {
-    title: "Microsoft SaaS — Multi-feature Configurable Components",
+    title: "Microsoft Design System",
     description:
       "Designed reusable, configurable components spanning social feed and team selection experiences across Enterprise, Consumer, and Education SKUs.",
     category: "Platform Systems",

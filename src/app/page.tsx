@@ -35,7 +35,7 @@ const featuredWork = [
     featured: true,
   },
   {
-    title: "Microsoft SaaS — Multi-feature Configurable Components",
+    title: "Microsoft Design System",
     description:
       "Designed reusable, configurable components spanning social feed and team selection experiences across Enterprise, Consumer, and Education SKUs at Microsoft.",
     category: "Platform Systems",
@@ -349,8 +349,8 @@ export default function HomePage() {
           <ProjectScene
             number="002"
             category="Platform Systems"
-            shortTitle="Microsoft SaaS"
-            title="Microsoft SaaS — Multi-feature Configurable Components"
+            shortTitle="Microsoft Design System"
+            title="Microsoft Design System"
             description="Designed reusable, configurable components spanning social feed and team selection experiences across Enterprise, Consumer, and Education SKUs."
             tags={["Design System", "Accessibility", "Telemetry", "A/B Testing"]}
             href="/work/microsoft-saas"
