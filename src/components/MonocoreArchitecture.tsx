@@ -9,11 +9,11 @@ const shells = {
   "Pushed screen": "A back-navigation shell wraps the same canvas contract. Hierarchy changes without rebuilding the product content.",
   "Modal screen": "A dismissible shell presents a focused task. Presentation belongs to the shell; task content belongs to the canvas.",
 };
-const stages = [
-  ["Read iOS", "Read composition, content, icons, component references, and token bindings from the source artboard."],
+const stages: [label: string, description: string, detailLabel?: string][] = [
+  ["Read Update", "Read composition, content, icons, component references, and token bindings from the source artboard."],
   ["Resolve intent", "Separate shell structure from product canvas and resolve the shared schema and Monocore Variables."],
-  ["Apply Android rules", "Preserve content and icons while applying Material 3 components and explicit adaptive layout rules. Report platform differences."],
-  ["Construct & verify", "Use Figma MCP and the Plugin API to construct the target composition, then verify resolved tokens, dimensions, and structure."],
+  ["Platform Funnel", "Preserve content while applying Native OS framework/materials and explicit adaptive layout rules. Report platform differences.", "Platform funnel:"],
+  ["Construct & verify", "Update code library, create a PR and write to Figma through MCP"],
 ];
 const nodes = ["iOS", "Android", "Variables", "Documentation"] as const;
 type Node = typeof nodes[number];
@@ -47,7 +47,7 @@ export function MonocoreArchitecture({ view }: { view: View }) {
           {stages.map(([label], index) => <li key={label}><button aria-pressed={stage === index} onClick={() => setStage(index)}><span>0{index + 1}</span>{label}</button></li>)}
         </ol>
         <div className={styles.track} aria-hidden="true"><div style={{ width: `${(stage + 1) * 25}%` }} /></div>
-        <p className={styles.detail} aria-live="polite"><strong>{stages[stage][0]}.</strong> {stages[stage][1]}</p>
+        <p className={styles.detail} aria-live="polite"><strong>{stages[stage][2] ?? `${stages[stage][0]}.`}</strong> {stages[stage][1]}</p>
         <div className={styles.controls}><button onClick={() => setStage((stage + 1) % stages.length)}>Next stage →</button></div>
       </> : <>
         <p className={styles.hint}>Choose where a change begins to see which outputs it affects.</p>
