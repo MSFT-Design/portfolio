@@ -29,7 +29,6 @@ export function MonocoreArchitecture({ view }: { view: View }) {
   const [shell, setShell] = useState<keyof typeof shells>("Tab root");
   const [stage, setStage] = useState(0);
   const [source, setSource] = useState<Node>("Variables");
-  const [revision, setRevision] = useState(0);
   return (
     <figure className={`${styles.figure} not-prose`} aria-label={`Monocore ${view} architecture`}>
       <div className={styles.eyebrow}>MONOCORE / {view === "shell" ? "01: CANONICAL MODEL" : view === "compile" ? "02: PLATFORM COMPILATION" : "03: SYNCHRONIZATION"}</div>
@@ -51,14 +50,13 @@ export function MonocoreArchitecture({ view }: { view: View }) {
         <p className={styles.detail} aria-live="polite"><strong>{stages[stage][0]}.</strong> {stages[stage][1]}</p>
         <div className={styles.controls}><button onClick={() => setStage((stage + 1) % stages.length)}>Next stage →</button></div>
       </> : <>
-        <p className={styles.hint}>Choose where a change begins, then trace its effect across the system.</p>
+        <p className={styles.hint}>Choose where a change begins to see which outputs it affects.</p>
         <div className={styles.network} role="group" aria-label="Change origin">
           {nodes.map(node => {
             const isOrigin = source === node;
 
             return (
               <div key={node} className={styles.node} data-origin={isOrigin}>
-                {revision > 0 && <span key={revision} className={styles.trace} aria-hidden="true" />}
                 <div className={styles.nodeHeader}>
                   <span>{isOrigin ? "CHANGE ORIGINE" : "CONNECTED OUTPUT"}</span>
                   <button
@@ -68,25 +66,19 @@ export function MonocoreArchitecture({ view }: { view: View }) {
                     aria-checked={isOrigin}
                     aria-disabled={isOrigin}
                     className={styles.originSwitch}
-                    onClick={() => {
-                      if (isOrigin) return;
-                      setSource(node);
-                      setRevision(0);
-                    }}
+                    onClick={() => setSource(node)}
                   >
                     Origin
                     <span className={styles.switchTrack} aria-hidden="true" />
                   </button>
                 </div>
                 <strong>{node}</strong>
-                <small>{revision ? `Revision ${revision} reconciled` : "Shared model ↔ platform rules"}</small>
+                <small>Shared model ↔ platform rules</small>
               </div>
             );
           })}
-          <div className={styles.core}>Canonical model<span>Schema · intent · token bindings</span></div>
         </div>
-        <p className={styles.detail} aria-live="polite">{changes[source]} {revision > 0 && `Illustrated propagation ${revision} complete: all four outputs reconciled.`}</p>
-        <div className={styles.controls}><button onClick={() => setRevision(r => r + 1)}>Trace change →</button></div>
+        <p className={styles.detail} aria-live="polite">{changes[source]}</p>
       </>}
       <figcaption className={styles.caption}>Interactive architecture illustration · Select a control to inspect the model.</figcaption>
     </figure>
