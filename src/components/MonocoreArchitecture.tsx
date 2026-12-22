@@ -52,8 +52,37 @@ export function MonocoreArchitecture({ view }: { view: View }) {
         <div className={styles.controls}><button onClick={() => setStage((stage + 1) % stages.length)}>Next stage →</button></div>
       </> : <>
         <p className={styles.hint}>Choose where a change begins, then trace its effect across the system.</p>
-        <div key={revision} className={`${styles.network} ${revision ? styles.traced : ""}`}>
-          {nodes.map(node => <button key={node} className={styles.node} aria-pressed={source === node} onClick={() => { setSource(node); setRevision(0); }}><span>{source === node ? "CHANGE ORIGIN" : "CONNECTED OUTPUT"}</span><strong>{node}</strong><small>{revision ? `Revision ${revision} reconciled` : "Shared model ↔ platform rules"}</small></button>)}
+        <div className={styles.network} role="group" aria-label="Change origin">
+          {nodes.map(node => {
+            const isOrigin = source === node;
+
+            return (
+              <div key={node} className={styles.node} data-origin={isOrigin}>
+                {revision > 0 && <span key={revision} className={styles.trace} aria-hidden="true" />}
+                <div className={styles.nodeHeader}>
+                  <span>{isOrigin ? "" : "CONNECTED OUTPUT"}</span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-label={`Origin for ${node}`}
+                    aria-checked={isOrigin}
+                    aria-disabled={isOrigin}
+                    className={styles.originSwitch}
+                    onClick={() => {
+                      if (isOrigin) return;
+                      setSource(node);
+                      setRevision(0);
+                    }}
+                  >
+                    Origin
+                    <span className={styles.switchTrack} aria-hidden="true" />
+                  </button>
+                </div>
+                <strong>{node}</strong>
+                <small>{revision ? `Revision ${revision} reconciled` : "Shared model ↔ platform rules"}</small>
+              </div>
+            );
+          })}
           <div className={styles.core}>Canonical model<span>Schema · intent · token bindings</span></div>
         </div>
         <p className={styles.detail} aria-live="polite">{changes[source]} {revision > 0 && `Illustrated propagation ${revision} complete: all four outputs reconciled.`}</p>
