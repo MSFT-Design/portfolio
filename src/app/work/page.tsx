@@ -26,9 +26,9 @@ const projects = [
   {
     title: "Microsoft Design System",
     description:
-      "Designed reusable, configurable components spanning social feed and team selection experiences across Enterprise, Consumer, and Education SKUs.",
+      "Monocore brings design intent, platform components, and documentation together across iOS and Android for Teams Mobile, SharePoint, and Engage.",
     category: "Platform Systems",
-    tags: ["Design System", "Accessibility", "Telemetry", "A/B Testing"],
+    tags: ["Design Systems", "Systems Architecture", "Figma MCP", "Cross-platform"],
     href: "/work/microsoft-saas",
     image: "/images/msft-hero.jpg",
     featured: true,

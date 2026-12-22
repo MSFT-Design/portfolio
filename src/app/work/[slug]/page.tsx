@@ -50,8 +50,26 @@ export async function generateStaticParams() {
     .map((study) => ({ slug: study.slug }));
 }
 
+function getPageCaseStudy(slug: string) {
+  const study = getCaseStudy(slug);
+  if (slug !== "microsoft-saas" || !study) return study;
+
+  const monocore = getCaseStudy("monocore");
+  if (!monocore) return study;
+
+  return {
+    content: monocore.content,
+    meta: {
+      ...monocore.meta,
+      slug: study.meta.slug,
+      title: study.meta.title,
+      hero_image: study.meta.hero_image,
+    },
+  };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const study = getCaseStudy(params.slug);
+  const study = getPageCaseStudy(params.slug);
   if (!study) return { title: "Not Found" };
 
   return {
@@ -61,7 +79,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default function CaseStudyPage({ params }: Props) {
-  const study = getCaseStudy(params.slug);
+  const study = getPageCaseStudy(params.slug);
   if (!study) notFound();
 
   return (
