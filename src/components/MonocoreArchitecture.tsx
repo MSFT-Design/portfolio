@@ -60,7 +60,7 @@ export function MonocoreArchitecture({ view }: { view: View }) {
               <div key={node} className={styles.node} data-origin={isOrigin}>
                 {revision > 0 && <span key={revision} className={styles.trace} aria-hidden="true" />}
                 <div className={styles.nodeHeader}>
-                  <span>{isOrigin ? "" : "CONNECTED OUTPUT"}</span>
+                  <span>{isOrigin ? "CHANGE ORIGINE" : "CONNECTED OUTPUT"}</span>
                   <button
                     type="button"
                     role="switch"
