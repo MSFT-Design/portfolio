@@ -44,7 +44,10 @@ interface Props {
 
 export async function generateStaticParams() {
   const studies = getAllCaseStudies();
-  return studies.map((s) => ({ slug: s.slug }));
+  // Achievers has a dedicated page with its interactive case study.
+  return studies
+    .filter((study) => study.slug !== "achievers-saas")
+    .map((study) => ({ slug: study.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
