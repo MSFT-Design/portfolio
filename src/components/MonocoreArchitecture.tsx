@@ -69,25 +69,26 @@ export function MonocoreArchitecture({ view }: { view: View }) {
             const isOrigin = source === node;
 
             return (
-              <div key={node} className={styles.node} data-origin={isOrigin}>
-                <div className={styles.nodeHeader}>
+              <button
+                key={node}
+                type="button"
+                role="switch"
+                aria-label={`Origin for ${node}`}
+                aria-checked={isOrigin}
+                aria-disabled={isOrigin}
+                className={styles.node}
+                onClick={() => setSource(node)}
+              >
+                <span className={styles.nodeHeader}>
                   <span>{isOrigin ? "CHANGE ORIGINE" : "CONNECTED OUTPUT"}</span>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-label={`Origin for ${node}`}
-                    aria-checked={isOrigin}
-                    aria-disabled={isOrigin}
-                    className={styles.originSwitch}
-                    onClick={() => setSource(node)}
-                  >
+                  <span className={styles.originSwitch} aria-hidden="true">
                     Origin
-                    <span className={styles.switchTrack} aria-hidden="true" />
-                  </button>
-                </div>
+                    <span className={styles.switchTrack} />
+                  </span>
+                </span>
                 <strong>{node}</strong>
                 <small>Shared model ↔ platform rules</small>
-              </div>
+              </button>
             );
           })}
         </div>

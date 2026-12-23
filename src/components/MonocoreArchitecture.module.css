@@ -24,14 +24,14 @@
 .track { height: 2px; background: rgb(var(--color-border)); margin-bottom: 1rem; }
 .track > div { height: 100%; background: rgb(var(--color-accent)); transition: width .4s ease; }
 .network { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
-.node { position: relative; display: grid; gap: .7rem; min-width: 0; padding: .65rem 1rem; border: 1px solid rgb(var(--color-border)); border-radius: .65rem; background: rgb(var(--color-surface-elevated)); }
-.node[data-origin=true] { border-color: rgb(var(--color-accent)); background: rgb(var(--color-accent) / .10); }
+.node { display: grid; gap: .7rem; min-width: 0; padding: .65rem 1rem; border: 1px solid rgb(var(--color-border)); border-radius: .65rem; background: rgb(var(--color-surface-elevated)); }
+.node[aria-checked=true] { border-color: rgb(var(--color-accent)); background: rgb(var(--color-accent) / .10); }
 .nodeHeader { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-.figure .originSwitch { display: inline-flex; align-items: center; flex-shrink: 0; gap: .45rem; padding: .25rem .35rem; min-height: 28px; border-color: transparent; background: transparent; font-size: .75rem; }
+.figure .originSwitch { display: inline-flex; align-items: center; flex-shrink: 0; gap: .45rem; padding: .25rem .35rem; min-height: 28px; font-size: .75rem; }
 .switchTrack { display: inline-flex; align-items: center; width: 1.65rem; height: .95rem; padding: .1rem; border: 1px solid rgb(var(--color-text-tertiary)); border-radius: 999px; }
 .switchTrack::after { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: rgb(var(--color-text-secondary)); }
-.originSwitch[aria-checked=true] .switchTrack { justify-content: flex-end; border-color: rgb(var(--color-accent)); }
-.originSwitch[aria-checked=true] .switchTrack::after { background: rgb(var(--color-accent)); }
+.node[aria-checked=true] .switchTrack { justify-content: flex-end; border-color: rgb(var(--color-accent)); }
+.node[aria-checked=true] .switchTrack::after { background: rgb(var(--color-accent)); }
 .hint, .caption { font-size: .8rem; color: rgb(var(--color-text-secondary)); line-height: 1.6; }
 .caption { border-top: 1px solid rgb(var(--color-border)); padding-top: 1rem; margin-top: 1.5rem; }
 @media (max-width: 540px) { .pipeline { grid-template-columns: 1fr 1fr; } .network { grid-template-columns: 1fr; } .node { padding: 1rem; } }
