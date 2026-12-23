@@ -11,7 +11,7 @@ const credits = [
 ];
 
 const links = [
-  { label: "LinkedIn", href: "#" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/james-babarinde-007/" },
   { label: "Read.cv", href: "#" },
   { label: "Dribbble", href: "#" },
   { label: "Email", href: "mailto:jbabarinde@microsoft.com" },
