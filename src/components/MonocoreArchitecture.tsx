@@ -32,10 +32,8 @@ export function MonocoreArchitecture({ view }: { view: View }) {
   return (
     <figure className={`${styles.figure} not-prose`} aria-label={`Monocore ${view} architecture`}>
       {view === "compile" ? (
-        <div className={styles.stageHeader}>
-          <div className={styles.stageTitle} aria-live="polite">
-            Stage {stage + 1} of {stages.length}: {stages[stage][0]}
-          </div>
+        <div className={`${styles.eyebrow} ${styles.compileHeading}`} aria-live="polite">
+          Stage {stage + 1} of {stages.length}: {stages[stage][0]}
         </div>
       ) : (
         <div className={styles.eyebrow}>MONOCORE / {view === "shell" ? "01: CANONICAL MODEL" : "03: SYNCHRONIZATION"}</div>
@@ -51,10 +49,10 @@ export function MonocoreArchitecture({ view }: { view: View }) {
         </div>
         <p className={styles.detail} aria-live="polite">{shells[shell]}</p>
       </> : view === "compile" ? <>
+        <div className={styles.track} aria-hidden="true"><div style={{ width: `${(stage + 1) * 25}%` }} /></div>
         <ol className={styles.pipeline} aria-label="Compilation stages">
           {stages.map(([label], index) => <li key={label}><button aria-pressed={stage === index} onClick={() => setStage(index)}><span>0{index + 1}</span>{label}</button></li>)}
         </ol>
-        <div className={styles.track} aria-hidden="true"><div style={{ width: `${(stage + 1) * 25}%` }} /></div>
         <p className={styles.detail} aria-live="polite"><strong>{stages[stage][2] ?? `${stages[stage][0]}.`}</strong> {stages[stage][1]}</p>
         <div className={styles.stageNav} role="group" aria-label="Stage navigation">
           <button type="button" onClick={() => setStage(current => (current + stages.length - 1) % stages.length)}>
