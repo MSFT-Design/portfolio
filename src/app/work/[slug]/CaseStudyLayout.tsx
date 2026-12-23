@@ -121,7 +121,7 @@ export function CaseStudyLayout({ meta, children }: CaseStudyLayoutProps) {
 
       {/* MDX content */}
       <article className="max-w-4xl mx-auto px-6 pb-section">
-        <div className="prose prose-invert prose-lg max-w-none">
+        <div className="prose prose-invert prose-lg max-w-none prose-strong:text-text-primary">
           {children}
         </div>
       </article>
