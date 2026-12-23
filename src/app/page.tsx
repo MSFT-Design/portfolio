@@ -25,16 +25,6 @@ const featuredWork = [
     featured: true,
   },
   {
-    title: "Spatial UI — Microsoft Teams on Apple Vision Pro",
-    description:
-      "Led spatial design for the first Microsoft Teams experience on visionOS, defining interaction principles, depth hierarchy, and platform-specific design patterns.",
-    category: "Spatial Computing",
-    tags: ["visionOS", "Spatial UI", "Platform UX", "Design Systems", "Accessibility"],
-    href: "/work/spatial-ui",
-    image: "/images/spatial-ui-hero.jpg",
-    featured: true,
-  },
-  {
     title: "Microsoft Design System",
     description:
       "Monocore brings design intent, platform components, and documentation together across iOS and Android for Teams Mobile, SharePoint, and Engage.",
@@ -42,6 +32,16 @@ const featuredWork = [
     tags: ["Design Systems", "Systems Architecture", "Figma MCP", "Cross-platform"],
     href: "/work/microsoft-saas",
     image: "/images/msft-hero.jpg",
+    featured: true,
+  },
+  {
+    title: "Spatial UI — Microsoft Teams on Apple Vision Pro",
+    description:
+      "Led spatial design for the first Microsoft Teams experience on visionOS, defining interaction principles, depth hierarchy, and platform-specific design patterns.",
+    category: "Spatial Computing",
+    tags: ["visionOS", "Spatial UI", "Platform UX", "Design Systems", "Accessibility"],
+    href: "/work/spatial-ui",
+    image: "/images/spatial-ui-hero.jpg",
     featured: true,
   },
   {
@@ -336,18 +336,6 @@ export default function HomePage() {
           {/* ── Projects — Open editorial sections ── */}
           <ProjectScene
             number="001"
-            category="Spatial Computing"
-            shortTitle="Spatial UI"
-            title="Spatial UI — Microsoft Teams on Apple Vision Pro"
-            description="Led spatial design for the first Microsoft Teams experience on visionOS, defining interaction principles, depth hierarchy, and platform-specific design patterns."
-            tags={["visionOS", "Spatial UI", "Platform UX", "Design Systems", "Accessibility"]}
-            href="/work/spatial-ui"
-            image="/images/spatial-ui-hero.jpg"
-            sideLabels={["visionOS", "Spatial", "Platform"]}
-          />
-
-          <ProjectScene
-            number="002"
             category="Platform Systems"
             shortTitle="Microsoft Design System"
             title="Microsoft Design System"
@@ -356,6 +344,18 @@ export default function HomePage() {
             href="/work/microsoft-saas"
             image="/images/msft-hero.jpg"
             sideLabels={["iOS", "Android", "Documentation"]}
+          />
+
+          <ProjectScene
+            number="002"
+            category="Spatial Computing"
+            shortTitle="Spatial UI"
+            title="Spatial UI — Microsoft Teams on Apple Vision Pro"
+            description="Led spatial design for the first Microsoft Teams experience on visionOS, defining interaction principles, depth hierarchy, and platform-specific design patterns."
+            tags={["visionOS", "Spatial UI", "Platform UX", "Design Systems", "Accessibility"]}
+            href="/work/spatial-ui"
+            image="/images/spatial-ui-hero.jpg"
+            sideLabels={["visionOS", "Spatial", "Platform"]}
             flip
           />
 
