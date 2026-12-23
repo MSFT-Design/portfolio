@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import styles from "./MonocoreArchitecture.module.css";
 
 type View = "shell" | "compile" | "sync";
@@ -29,6 +29,7 @@ export function MonocoreArchitecture({ view }: { view: View }) {
   const [shell, setShell] = useState<keyof typeof shells>("Tab root");
   const [stage, setStage] = useState(0);
   const [source, setSource] = useState<Node>("Variables");
+  const originGroupId = useId();
   return (
     <figure className={`${styles.figure} not-prose`} aria-label={`Monocore ${view} architecture`}>
       {view === "compile" ? (
@@ -67,6 +68,7 @@ export function MonocoreArchitecture({ view }: { view: View }) {
         <div className={styles.network} role="group" aria-label="Change origin">
           {nodes.map(node => {
             const isOrigin = source === node;
+            const descriptionId = `${originGroupId}-${node}`;
 
             return (
               <button
@@ -75,19 +77,20 @@ export function MonocoreArchitecture({ view }: { view: View }) {
                 role="switch"
                 aria-label={`Origin for ${node}`}
                 aria-checked={isOrigin}
+                aria-describedby={descriptionId}
                 aria-disabled={isOrigin}
                 className={styles.node}
                 onClick={() => setSource(node)}
               >
                 <span className={styles.nodeHeader}>
-                  <span>{isOrigin ? "CHANGE ORIGINE" : "CONNECTED OUTPUT"}</span>
+                  <span>{isOrigin ? "CHANGE ORIGIN" : "CONNECTED OUTPUT"}</span>
                   <span className={styles.originSwitch} aria-hidden="true">
                     Origin
                     <span className={styles.switchTrack} />
                   </span>
                 </span>
                 <strong>{node}</strong>
-                <small>Shared model ↔ platform rules</small>
+                <small id={descriptionId}>Shared model ↔ platform rules</small>
               </button>
             );
           })}

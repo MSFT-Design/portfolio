@@ -11,6 +11,7 @@
 .canvas { margin: 1rem; padding: 1.5rem; border: 1px dashed rgb(var(--color-text-tertiary)); border-radius: .5rem; display: grid; gap: 1rem; }
 .canvas > span, .nodeHeader > span { font: .65rem monospace; letter-spacing: .1em; color: rgb(var(--color-text-secondary)); }
 .canvas small, .node small { color: rgb(var(--color-text-secondary)); font-size: .8rem; }
+.node small { margin-top: .15rem; }
 .blocks { display: grid; gap: .5rem; }
 .blocks i { height: 1.5rem; border-radius: .25rem; background: rgb(var(--color-accent) / .10); }
 .blocks i:last-child { width: 65%; }
