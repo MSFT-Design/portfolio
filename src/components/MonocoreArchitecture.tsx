@@ -36,14 +36,6 @@ export function MonocoreArchitecture({ view }: { view: View }) {
           <div className={styles.stageTitle} aria-live="polite">
             Stage {stage + 1} of {stages.length}: {stages[stage][0]}
           </div>
-          <div className={styles.stageNav} role="group" aria-label="Stage navigation">
-            <button type="button" onClick={() => setStage(current => (current + stages.length - 1) % stages.length)}>
-              Previous
-            </button>
-            <button type="button" onClick={() => setStage(current => (current + 1) % stages.length)}>
-              Next
-            </button>
-          </div>
         </div>
       ) : (
         <div className={styles.eyebrow}>MONOCORE / {view === "shell" ? "01: CANONICAL MODEL" : "03: SYNCHRONIZATION"}</div>
@@ -64,6 +56,14 @@ export function MonocoreArchitecture({ view }: { view: View }) {
         </ol>
         <div className={styles.track} aria-hidden="true"><div style={{ width: `${(stage + 1) * 25}%` }} /></div>
         <p className={styles.detail} aria-live="polite"><strong>{stages[stage][2] ?? `${stages[stage][0]}.`}</strong> {stages[stage][1]}</p>
+        <div className={styles.stageNav} role="group" aria-label="Stage navigation">
+          <button type="button" onClick={() => setStage(current => (current + stages.length - 1) % stages.length)}>
+            Previous
+          </button>
+          <button type="button" onClick={() => setStage(current => (current + 1) % stages.length)}>
+            Next
+          </button>
+        </div>
       </> : <>
         <p className={styles.hint}>Choose where a change begins to see which outputs it affects.</p>
         <div className={styles.network} role="group" aria-label="Change origin">
