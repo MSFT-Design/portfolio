@@ -36,13 +36,17 @@ Using the Figma MCP and Plugin API, I built a path from iOS compositions to Andr
 
 Shared Monocore Variables resolve tokens for each platform and mode. The system carries semantic intent through the translation, then resolves the appropriate platform representation. This avoids encoding a visual resemblance as if it were a shared architectural rule.
 
-## 03: A bidirectional synchronization loop
+## 03: Multi-target sync
 
-The architecture connects four representations: iOS, Android, Variables and Documentation. Token, schema, artboard and platform-component changes propagate through the shared model to the affected outputs.
+Changes to tokens, schemas, and components propagate through the shared model to keep iOS, Android, Variables, and Docs aligned.
 
 <MonocoreArchitecture view="sync" />
 
-The diagram is an explanatory model of that workflow. It illustrates propagation rather than connecting to internal Figma files or executing the compiler.
+This diagram illustrates Monocore's routing logic without running a live compiler. Rather than pushing blind global updates, a single schema change can be selectively propagated through the shared model. This enables isolated testing and UX validation across:
+
+- **Code components** on iOS and Android
+- **Figma components** in the shared library
+- **Product screens** consuming those components
 
 A schema change restructured **54 iOS and 17 Android artboards**. That is a concrete example of structural change applied across the system, rather than a claim about time saved or production adoption.
 
