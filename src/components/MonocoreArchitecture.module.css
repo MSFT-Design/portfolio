@@ -14,7 +14,7 @@
 .blocks { display: grid; gap: .5rem; }
 .blocks i { height: 1.5rem; border-radius: .25rem; background: rgb(var(--color-accent) / .10); }
 .blocks i:last-child { width: 65%; }
-.detail { line-height: 1.7; color: rgb(var(--color-text-secondary)); margin: 1.5rem 0; }
+.detail { font-size: .85rem; line-height: 1.7; color: rgb(var(--color-text-secondary)); margin: 1.5rem 0; }
 .stageNav { display: flex; justify-content: flex-end; gap: .5rem; }
 .figure .stageNav button { padding: .45rem .7rem; font-size: .8rem; }
 .pipeline { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
