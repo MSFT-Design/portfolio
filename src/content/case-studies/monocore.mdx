@@ -50,11 +50,9 @@ This diagram illustrates Monocore's routing logic without running a live compile
 
 ## 04: Documentation as a verified output
 
-Layout and Spec pages are generated from artboards with resolved tokens, dimensions and verification. Documentation describes the resulting composition, so changes to the underlying structure can be reflected in the same workflow.
+Layout and spec pages are generated directly from verified artboards, eliminating manual redlining and preventing documentation drift. When underlying structures change, specs update within the same workflow.
 
-The execution boundary matters: Figma MCP and the Plugin API perform the operations; the schema, token bindings and platform rules define what those operations should produce. Verification makes the resulting structure inspectable rather than relying only on visual similarity.
-
-The companion [Monocore documentation repository](https://github.com/MSFT-Design/monocore-docs-publish) includes architecture, the cold-start pipeline, component specifications, semantic surfaces and spec completeness.
+Separating execution from intent keeps the system reliable: Figma MCP and the Plugin API handle the build operations, while schemas, token bindings, and platform rules dictate the exact output. Automated checks verify structural accuracy rather than relying on visual guesswork. The companion [documentation repository](https://github.com/MSFT-Design/monocore-docs-publish) houses the system architecture, cold-start pipeline, component specs, semantic surfaces, and completeness tracking.
 
 ## Outcomes and rollout
 
